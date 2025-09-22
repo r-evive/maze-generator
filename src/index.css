@@ -1,0 +1,134 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+  height: 100%;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.maze-block{
+	width: 20px;
+	height: 20px;
+	background-color: #8d8d8d;
+}
+
+.maze-block[data-filled="true"]{
+	background-color: #414141;
+}
+
+.maze-block[data-first="true"]{
+	background-color: #9dff00;
+}
+
+.maze-block[data-last="true"]{
+	background-color: #a70000;
+}
+
+.maze{
+	display: grid;
+	gap: 0px;
+	border: 20px solid #414141;
+}
+
+.app{
+	width: 100vw;
+	height: 100%;
+	min-height: 100%;
+	box-sizing: border-box;
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	padding: 2rem;
+	flex-direction: column;
+}
+
+h1{
+	color: #fff;
+	text-align: center;
+}
+
+.size{
+	display: flex;
+}
+
+
+.maze-settings{
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 20px;
+}
+
+.maze-option{
+	display: flex;
+	gap: 10px;
+	justify-content: flex-end;
+}
+
+input{
+	width: 100px;
+	text-align: center;
+}
+
+.maze-generate{
+		margin-bottom: 20px;
+}
+
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: 85px;
+  height: 35px;
+  --g1:conic-gradient(from  90deg at 3px  3px ,#0000 90deg,#fff 0);
+  --g2:conic-gradient(from -90deg at 22px 22px,#0000 90deg,#fff 0);
+  background:var(--g1),var(--g1),var(--g1), var(--g2),var(--g2),var(--g2);
+  background-size: 25px 25px;
+  background-repeat: no-repeat;
+  animation: l6 1s infinite alternate;
+}
+@keyframes l6 {
+  0%   {background-position:0 50% ,50% 50% ,100% 50% }
+  20%  {background-position:0 0   ,50% 50% ,100% 50% }
+  40%  {background-position:0 100%,50%  0  ,100% 50% }
+  60%  {background-position:0 50% ,50% 100%,100% 0   }
+  80%  {background-position:0 50% ,50% 50% ,100% 100%}
+  100% {background-position:0 50% ,50% 50% ,100% 50% }
+}
+
+.buttons{
+	display: flex;
+	gap: 20px;
+}
+
+button{
+	font-size: 24px;
+}
